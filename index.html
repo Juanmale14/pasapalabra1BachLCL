@@ -1,0 +1,1338 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pasapalabra - Lengua 1º Bachillerato</title>
+    <style>
+        /* CSS Nativo - Temática Premium Colores Pasteles Claros */
+        :root {
+            --bg-gradient: linear-gradient(135deg, #f0f9ff 0%, #f0fdf4 100%); /* Azul celeste suave a menta pastel */
+            --card-bg: rgba(255, 255, 255, 0.96);
+            --card-border: rgba(255, 255, 255, 0.8);
+            --text-primary: #1e293b; /* Pizarra oscuro para máxima legibilidad */
+            --text-secondary: #475569;
+            --primary: #4f46e5; /* Índigo */
+            --primary-hover: #4338ca;
+            --accent: #d97706; /* Ámbar pastel */
+            --accent-bg: #fef3c7;
+            --correct: #10b981; /* Verde esmeralda */
+            --wrong: #ef4444; /* Rojo coral */
+            --unsolved: #3b82f6; /* Azul brillante */
+            --shadow: 0 12px 30px -5px rgba(15, 23, 42, 0.05), 0 8px 16px -6px rgba(15, 23, 42, 0.05);
+            --font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: var(--font-family);
+            background: var(--bg-gradient);
+            color: var(--text-primary);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 16px 12px;
+        }
+
+        @media (min-width: 640px) {
+            body {
+                padding: 32px 24px;
+            }
+        }
+
+        /* Cabecera */
+        header {
+            width: 100%;
+            max-width: 1050px;
+            margin: 0 auto 20px auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 16px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid rgba(0, 0, 0, 0.04);
+        }
+
+        @media (min-width: 640px) {
+            header {
+                flex-direction: row;
+                justify-content: space-between;
+                gap: 20px;
+            }
+        }
+
+        .header-brand {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .brand-icon-wrapper {
+            background-color: var(--primary);
+            color: white;
+            padding: 12px;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 14px rgba(79, 70, 229, 0.15);
+        }
+
+        .brand-icon {
+            width: 26px;
+            height: 26px;
+            fill: currentColor;
+        }
+
+        .brand-title h1 {
+            font-size: 22px;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            color: var(--primary);
+            line-height: 1.1;
+        }
+
+        .brand-title p {
+            font-size: 11px;
+            color: var(--text-secondary);
+            font-weight: 600;
+            margin-top: 2px;
+        }
+
+        .btn-help {
+            background: white;
+            border: 1px solid rgba(0, 0, 0, 0.08);
+            padding: 10px 18px;
+            border-radius: 12px;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text-secondary);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.2s;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+        }
+
+        .btn-help:hover {
+            background: #f8fafc;
+            border-color: rgba(0, 0, 0, 0.15);
+            transform: translateY(-1px);
+        }
+
+        /* Grid Principal */
+        main {
+            width: 100%;
+            max-width: 1050px;
+            margin: 0 auto;
+            flex: 1;
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 32px;
+            align-items: stretch;
+        }
+
+        @media (min-width: 1024px) {
+            main {
+                grid-template-columns: 1fr 1.2fr;
+            }
+        }
+
+        /* Columna Listado Vertical (Sección Izquierda) */
+        .list-section {
+            display: flex;
+            flex-direction: column;
+            width: 100%;
+        }
+
+        /* Cabecera del Listado */
+        .list-header-panel {
+            background: white;
+            border: 1px solid var(--card-border);
+            border-bottom: none;
+            padding: 16px 20px;
+            border-top-left-radius: 24px;
+            border-top-right-radius: 24px;
+            box-shadow: 0 -4px 10px rgba(0,0,0,0.01);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .list-header-title {
+            font-size: 13px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            color: var(--text-secondary);
+        }
+
+        /* Indicador de Progreso en la cabecera */
+        .progress-indicator {
+            color: var(--primary);
+            font-weight: 700;
+        }
+
+        .inner-scores {
+            display: flex;
+            gap: 12px;
+            font-size: 13px;
+            font-weight: 800;
+        }
+
+        .score-green { color: var(--correct); }
+        .score-red { color: var(--wrong); }
+
+        /* Contenedor del Listado con Scroll Vertical */
+        .list-scroll-container {
+            position: relative;
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-bottom-left-radius: 24px;
+            border-bottom-right-radius: 24px;
+            padding: 20px;
+            height: 280px;
+            overflow-y: auto;
+            box-shadow: var(--shadow);
+            scrollbar-width: thin;
+        }
+
+        @media (min-width: 1024px) {
+            .list-scroll-container {
+                height: 480px;
+            }
+        }
+
+        /* Línea vertical de fondo tipo línea de tiempo */
+        .list-scroll-container::before {
+            content: '';
+            position: absolute;
+            left: 36px;
+            top: 20px;
+            bottom: 20px;
+            width: 3px;
+            background: rgba(0, 0, 0, 0.05);
+            z-index: 1;
+        }
+
+        /* Filas del listado */
+        .letra-row {
+            position: relative;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding: 8px 0;
+            margin-bottom: 8px;
+            z-index: 2;
+            border-radius: 12px;
+            transition: background-color 0.2s ease;
+        }
+
+        .letra-row.active-row {
+            background-color: rgba(245, 158, 11, 0.05);
+        }
+
+        /* Nodos del listado */
+        .letra-nodo {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            font-weight: 800;
+            color: white;
+            transition: background 0.25s, box-shadow 0.25s, transform 0.25s;
+            user-select: none;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.06);
+            flex-shrink: 0;
+        }
+
+        /* Estados de los nodos en la lista */
+        .letra-neutral {
+            background: #cbd5e1; /* Gris claro */
+            color: #64748b;
+            box-shadow: none;
+            opacity: 0.6;
+        }
+
+        .letra-unsolved {
+            background: linear-gradient(135deg, #60a5fa, #2563eb);
+            border: 2px solid white;
+            box-shadow: 0 3px 8px rgba(37, 99, 235, 0.15);
+        }
+
+        /* Animación de parpadeo de la letra activa */
+        @keyframes parpadeo-activo {
+            0%, 100% {
+                background: linear-gradient(135deg, #fbbf24, #f59e0b);
+                box-shadow: 0 0 14px rgba(245, 158, 11, 0.6);
+                transform: scale(1.15);
+            }
+            50% {
+                background: #f97316; /* Naranja intenso en el pico de animación */
+                box-shadow: 0 0 24px rgba(249, 115, 22, 0.9);
+                transform: scale(1.25);
+            }
+        }
+
+        .letra-active {
+            animation: parpadeo-activo 0.8s infinite ease-in-out !important;
+            z-index: 10 !important;
+            border: 2px solid white !important;
+        }
+
+        .letra-correct {
+            background: linear-gradient(135deg, #34d399, #10b981);
+            border: 2px solid white;
+            box-shadow: 0 3px 8px rgba(16, 185, 129, 0.15);
+        }
+
+        .letra-wrong {
+            background: linear-gradient(135deg, #f87171, #ef4444);
+            border: 2px solid white;
+            box-shadow: 0 3px 8px rgba(239, 68, 68, 0.15);
+        }
+
+        /* Textos explicativos al lado de la letra */
+        .letra-info {
+            display: flex;
+            flex-direction: column;
+            font-size: 13px;
+        }
+
+        .letra-label-title {
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .letra-label-status {
+            font-size: 11px;
+            color: var(--text-secondary);
+            font-weight: 500;
+        }
+
+        .row-correct .letra-label-status {
+            color: var(--correct);
+            font-weight: 600;
+        }
+
+        .row-wrong .letra-label-status {
+            color: var(--wrong);
+            font-weight: 600;
+        }
+
+        .row-active .letra-label-status {
+            color: var(--accent);
+            font-weight: 600;
+        }
+
+        /* Columna de tarjetas de información (Derecha) */
+        .card-container {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 28px;
+            padding: 24px;
+            box-shadow: var(--shadow);
+            backdrop-filter: blur(12px);
+            transition: all 0.3s ease;
+        }
+
+        @media (min-width: 640px) {
+            .card {
+                padding: 36px;
+            }
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        /* Pantalla de Bienvenida */
+        .welcome-badge {
+            display: inline-block;
+            background: rgba(79, 70, 229, 0.08);
+            color: var(--primary);
+            padding: 6px 14px;
+            border-radius: 100px;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            margin-bottom: 14px;
+        }
+
+        .welcome-title {
+            font-size: 26px;
+            font-weight: 800;
+            margin-bottom: 14px;
+            color: var(--text-primary);
+            letter-spacing: -0.5px;
+            line-height: 1.2;
+        }
+
+        @media (min-width: 640px) {
+            .welcome-title {
+                font-size: 32px;
+            }
+        }
+
+        .welcome-desc {
+            font-size: 14px;
+            line-height: 1.6;
+            color: var(--text-secondary);
+            margin-bottom: 24px;
+        }
+
+        .welcome-instructions {
+            background: rgba(0, 0, 0, 0.015);
+            border-radius: 20px;
+            padding: 18px;
+            border: 1px solid rgba(0,0,0,0.03);
+            margin-bottom: 28px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .inst-item {
+            display: flex;
+            gap: 12px;
+            font-size: 13px;
+            color: var(--text-secondary);
+            line-height: 1.5;
+        }
+
+        .inst-icon {
+            width: 18px;
+            height: 18px;
+            fill: var(--primary);
+            flex-shrink: 0;
+            margin-top: 1px;
+        }
+
+        .btn-primary {
+            width: 100%;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 18px;
+            padding: 16px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: all 0.2s ease;
+            box-shadow: 0 4px 14px rgba(79, 70, 229, 0.2);
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 18px rgba(79, 70, 229, 0.25);
+        }
+
+        .btn-primary:active {
+            transform: translateY(0);
+        }
+
+        /* Pantalla de Juego Activo */
+        .game-badge-bar {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            background: rgba(0, 0, 0, 0.015);
+            padding: 14px 18px;
+            border-radius: 20px;
+            border: 1px solid rgba(0,0,0,0.03);
+            margin-bottom: 24px;
+        }
+
+        .letter-badge {
+            width: 48px;
+            height: 48px;
+            border-radius: 14px;
+            background: var(--primary);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            font-weight: 900;
+            box-shadow: 0 4px 10px rgba(79, 70, 229, 0.2);
+        }
+
+        .badge-info-type {
+            font-size: 10px;
+            text-transform: uppercase;
+            font-weight: 700;
+            color: var(--text-secondary);
+            letter-spacing: 0.8px;
+        }
+
+        .badge-info-desc {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .definition-box {
+            background: white;
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            border-radius: 20px;
+            padding: 24px;
+            min-height: 120px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 24px;
+            box-shadow: inset 0 2px 4px rgba(0,0,0,0.01);
+        }
+
+        .definition-text {
+            font-size: 15px;
+            font-weight: 600;
+            line-height: 1.6;
+            color: var(--text-primary);
+            text-align: center;
+        }
+
+        @media (min-width: 640px) {
+            .definition-text {
+                font-size: 16px;
+            }
+        }
+
+        /* Controles de juego */
+        .input-group {
+            margin-bottom: 20px;
+        }
+
+        .text-input {
+            width: 100%;
+            background: white;
+            border: 2px solid #cbd5e1;
+            color: var(--text-primary);
+            border-radius: 18px;
+            padding: 16px;
+            text-align: center;
+            font-size: 18px;
+            font-weight: 700;
+            outline: none;
+            transition: all 0.2s ease;
+        }
+
+        .text-input:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.1);
+        }
+
+        .button-grid {
+            display: grid;
+            grid-template-columns: 5fr 7fr;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+
+        .btn-action {
+            border-radius: 16px;
+            padding: 14px;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            transition: all 0.2s ease;
+            border: none;
+        }
+
+        .btn-pasapalabra {
+            background: var(--accent-bg);
+            color: var(--accent);
+            border: 1px solid rgba(217, 119, 6, 0.15);
+        }
+
+        .btn-pasapalabra:hover {
+            background: #fde68a;
+            transform: translateY(-1px);
+        }
+
+        .btn-submit {
+            background: var(--primary);
+            color: white;
+            box-shadow: 0 4px 12px rgba(79, 70, 229, 0.15);
+        }
+
+        .btn-submit:hover {
+            background: var(--primary-hover);
+            transform: translateY(-1px);
+        }
+
+        /* Botón de Terminar Partida */
+        .btn-forfeit {
+            width: 100%;
+            background: transparent;
+            color: #94a3b8;
+            border: 1px dashed #cbd5e1;
+            border-radius: 16px;
+            padding: 12px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            transition: all 0.2s ease;
+        }
+
+        .btn-forfeit:hover {
+            color: var(--wrong);
+            border-color: var(--wrong);
+            background: rgba(239, 68, 68, 0.02);
+        }
+
+        /* Pantalla de Fin de Juego */
+        .end-icon {
+            width: 64px;
+            height: 64px;
+            margin: 0 auto 16px auto;
+            background: #fef3c7;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+        }
+
+        .end-stats {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+            margin-bottom: 24px;
+        }
+
+        .stat-box {
+            background: rgba(0, 0, 0, 0.015);
+            border: 1px solid rgba(0, 0, 0, 0.03);
+            border-radius: 18px;
+            padding: 14px;
+            text-align: center;
+        }
+
+        .stat-label {
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: var(--text-secondary);
+            margin-bottom: 4px;
+            letter-spacing: 0.5px;
+        }
+
+        .stat-val {
+            font-size: 22px;
+            font-weight: 800;
+        }
+
+        .stat-green { color: var(--correct); }
+        .stat-red { color: var(--wrong); }
+
+        .end-feedback-list {
+            background: white;
+            border-radius: 18px;
+            border: 1px solid rgba(0, 0, 0, 0.06);
+            max-h: 220px;
+            overflow-y: auto;
+            padding: 14px;
+            margin-bottom: 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .feedback-item {
+            text-align: left;
+            padding: 12px;
+            border-radius: 12px;
+            background: rgba(0, 0, 0, 0.01);
+            border: 1px solid rgba(0, 0, 0, 0.02);
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            gap: 14px;
+        }
+
+        .feedback-text-wrap {
+            font-size: 12px;
+            line-height: 1.5;
+        }
+
+        .feedback-word {
+            font-weight: 700;
+            text-transform: capitalize;
+            color: var(--text-primary);
+        }
+
+        .feedback-status-green { color: var(--correct); font-weight: 700; }
+        .feedback-status-red { color: var(--wrong); font-weight: 700; }
+
+        .feedback-def {
+            color: var(--text-secondary);
+            font-size: 11px;
+            margin-top: 4px;
+        }
+
+        /* Modal de Instrucciones */
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(15, 23, 42, 0.3);
+            backdrop-filter: blur(5px);
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 28px;
+            max-width: 460px;
+            width: 100%;
+            padding: 28px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.1);
+            border: 1px solid rgba(0,0,0,0.03);
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 14px;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+            margin-bottom: 18px;
+        }
+
+        .modal-title {
+            font-size: 18px;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--text-primary);
+        }
+
+        .modal-close-btn {
+            background: none;
+            border: none;
+            color: var(--text-secondary);
+            cursor: pointer;
+            padding: 4px;
+        }
+
+        .modal-close-btn svg {
+            width: 22px;
+            height: 22px;
+            fill: currentColor;
+        }
+
+        .modal-body {
+            font-size: 13px;
+            color: var(--text-secondary);
+            line-height: 1.6;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            margin-bottom: 24px;
+        }
+
+        /* Pie de página */
+        footer {
+            width: 100%;
+            max-width: 1050px;
+            margin: 20px auto 0 auto;
+            padding-top: 14px;
+            border-top: 1px solid rgba(0, 0, 0, 0.04);
+            text-align: center;
+            font-size: 10px;
+            color: var(--text-secondary);
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        @media (min-width: 640px) {
+            footer {
+                flex-direction: row;
+                justify-content: space-between;
+                gap: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Cabecera principal -->
+    <header>
+        <div class="header-brand">
+            <div class="brand-icon-wrapper">
+                <!-- SVG de Graduación -->
+                <svg class="brand-icon" viewBox="0 0 24 24">
+                    <path d="M12 3L1 9l11 6 9-4.91V17h2V9L12 3zM5.49 11.42L12 14.97l6.51-3.55c.3.17.49.49.49.86v4.32c0 1.25-1.57 2.4-4 2.4s-4-1.15-4-2.4V12.3c0-.38.19-.7.49-.88z"/>
+                </svg>
+            </div>
+            <div class="brand-title">
+                <h1>PASAPALABRA</h1>
+                <p>Lengua y Comunicación — 1º Bachillerato</p>
+            </div>
+        </div>
+
+        <div>
+            <button id="btn-instructions" class="btn-help">
+                <svg style="width:16px; height:16px; fill:currentColor" viewBox="0 0 24 24">
+                    <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 16h-2v-2h2v2zm1.07-7.75l-.9.92C12.45 11.9 12 12.5 12 14h-2v-.5c0-1.1.45-2.1 1.17-2.83l1.24-1.26c.37-.36.59-.86.59-1.41 0-1.1-.9-2-2-2s-2 .9-2 2H7c0-2.76 2.24-5 5-5s5 2.24 5 5c0 1.04-.42 1.99-1.07 2.75z"/>
+                </svg>
+                Reglas del Juego
+            </button>
+        </div>
+    </header>
+
+    <!-- Contenido Principal -->
+    <main>
+        
+        <!-- Columna Izquierda: Listado Vertical de Pasapalabra -->
+        <div class="list-section">
+            <div class="list-header-panel">
+                <span class="list-header-title">Rastreador Léxico <span class="progress-indicator">(<span id="progress-text">0 / 21</span>)</span></span>
+                <div class="inner-scores">
+                    <span class="score-green" title="Aciertos">✔ <span id="score-correct">0</span></span>
+                    <span class="score-red" title="Fallos">✖ <span id="score-wrong">0</span></span>
+                </div>
+            </div>
+            <div class="list-scroll-container" id="list-container">
+                <!-- Se generan dinámicamente las filas de la A a la Z por JS -->
+            </div>
+        </div>
+
+        <!-- Columna Derecha: Tarjeta de Definición y Controles -->
+        <div class="card-container">
+            
+            <!-- Pantalla de Inicio / Bienvenida -->
+            <div id="screen-start" class="card">
+                <span class="welcome-badge">Actividad de Repaso</span>
+                <h2 class="welcome-title">¿Listo para el reto léxico?</h2>
+                <p class="welcome-desc">
+                    Demuestra tu dominio sobre los conceptos de <strong>Lengua y Comunicación</strong> de 1º de Bachillerato extraídos directamente del documento de estudio. Tómate tu tiempo, el temporizador ha sido eliminado para que juegues de forma pausada y reflexiva.
+                </p>
+
+                <div class="welcome-instructions">
+                    <div class="inst-item">
+                        <svg class="inst-icon" viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+                        <span>El listado vertical contiene 21 letras con términos lingüísticos del temario.</span>
+                    </div>
+                    <div class="inst-item">
+                        <svg class="inst-icon" viewBox="0 0 24 24"><path d="M19 13H5v-2h14v2z"/></svg>
+                        <span>Presiona <strong>Enter</strong> para comprobar y la <strong>barra espaciadora</strong> para pasar de palabra.</span>
+                    </div>
+                    <div class="inst-item">
+                        <svg class="inst-icon" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
+                        <span>No te preocupes por las tildes al escribir, ¡el juego las limpia automáticamente!</span>
+                    </div>
+                </div>
+
+                <button id="btn-start" class="btn-primary">
+                    Comenzar Juego
+                </button>
+            </div>
+
+            <!-- Panel de Juego Activo -->
+            <div id="screen-game" class="card hidden">
+                <!-- Encabezado de la letra actual -->
+                <div class="game-badge-bar">
+                    <span id="current-letter-badge" class="letter-badge">A</span>
+                    <div>
+                        <span id="letter-type-label" class="badge-info-type">Empieza por la letra</span>
+                        <div class="badge-info-desc">Definición de concepto</div>
+                    </div>
+                </div>
+
+                <!-- Caja de Definición -->
+                <div class="definition-box">
+                    <p id="definition-text" class="definition-text">
+                        Cargando definición...
+                    </p>
+                </div>
+
+                <!-- Entrada del Jugador -->
+                <div class="input-group">
+                    <input type="text" id="answer-input" placeholder="Escribe tu respuesta aquí..." class="text-input" autocomplete="off" spellcheck="false">
+                </div>
+                
+                <!-- Botonera de acciones -->
+                <div class="button-grid">
+                    <button id="btn-pasapalabra" class="btn-action btn-pasapalabra">
+                        Pasapalabra
+                    </button>
+                    <button id="btn-submit" class="btn-action btn-submit">
+                        Comprobar
+                    </button>
+                </div>
+
+                <!-- Botón de finalizar partida de forma voluntaria -->
+                <button id="btn-forfeit" class="btn-forfeit">
+                    <svg style="width:14px; height:14px; fill:currentColor;" viewBox="0 0 24 24">
+                        <path d="M12 2C6.47 2 2 6.47 2 12s4.47 10 10 10 10-4.47 10-10S17.53 2 12 2zm5 13.59L15.59 17 12 13.41 8.41 17 7 15.59 10.59 12 7 8.41 8.41 7 12 10.59 15.59 7 17 8.41 13.41 12 17 15.59z"/>
+                    </svg>
+                    Terminar Partida (Ver Resultados)
+                </button>
+            </div>
+
+            <!-- Pantalla de Resultados Finales -->
+            <div id="screen-end" class="card text-center hidden" style="text-align: center;">
+                <div class="end-icon">
+                    🏆
+                </div>
+                
+                <h2 class="welcome-title" id="end-title" style="margin-top: 10px;">¡Fin de la partida!</h2>
+                <p class="welcome-desc" id="end-subtitle">Has recorrido las palabras del rosco.</p>
+
+                <!-- Estadísticas -->
+                <div class="end-stats">
+                    <div class="stat-box">
+                        <div class="stat-label">Aciertos</div>
+                        <div class="stat-val stat-green" id="end-correct">0</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-label">Fallos</div>
+                        <div class="stat-val stat-red" id="end-wrong">0</div>
+                    </div>
+                </div>
+
+                <!-- Detalle de respuestas correctas e incorrectas -->
+                <div class="end-feedback-list" id="end-feedback-list">
+                    <!-- Rellenado por JS -->
+                </div>
+
+                <button id="btn-restart" class="btn-primary" style="background: var(--text-secondary); box-shadow: none;">
+                    Jugar de nuevo
+                </button>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Modal de instrucciones -->
+    <div id="modal-info" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Reglas del Juego</h3>
+                <button id="btn-close-modal" class="modal-close-btn">
+                    <svg viewBox="0 0 24 24"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+                </button>
+            </div>
+            <div class="modal-body">
+                <p>1. El juego se compone de <strong>21 letras correspondientes al listado</strong> de conceptos esenciales de Lengua.</p>
+                <p>2. Cada letra contiene una pista que indica si la palabra <strong>"Empieza por"</strong> o <strong>"Contiene"</strong> la letra.</p>
+                <p>3. Puedes contestar escribiendo en la caja de texto y presionando <strong>Comprobar</strong> o pulsando la tecla <strong>Enter</strong>.</p>
+                <p>4. El juego es tolerante: no distingue entre mayúsculas y minúsculas, y quita automáticamente los acentos para evitar fallos de escritura.</p>
+                <p>5. Si dudas en alguna, puedes pulsar <strong>Pasapalabra</strong> (o la barra espaciadora) para posponerla. Volverá a aparecer al terminar la primera vuelta.</p>
+                <p>6. Puedes pulsar <strong>Terminar Partida</strong> en cualquier momento si quieres finalizar de forma voluntaria y ver tu progreso.</p>
+            </div>
+            <button id="btn-close-modal-ok" class="btn-primary" style="padding: 10px;">¡Entendido!</button>
+        </div>
+    </div>
+
+    <!-- Pie de página -->
+    <footer>
+        <span>Diseñado para fines educativos — 1º Bachillerato</span>
+        <span>Asociación de Lengua y Literatura Española &copy; 2026</span>
+    </footer>
+
+    <!-- Script del Juego -->
+    <script>
+        // Listado de preguntas del Rosco
+        const ROSCO_DATA = [
+            { letter: 'A', type: 'starts', word: 'argumento', definition: 'Razonamientos claros y variados que se utilizan para defender una opinión propia o tesis en un texto.' },
+            { letter: 'B', type: 'starts', word: 'borrador', definition: 'Redacción previa de un texto antes de realizar la versión definitiva para asegurar una buena organización.' },
+            { letter: 'C', type: 'starts', word: 'composicion', definition: 'Sistema de formación de palabras que consiste en la unión de dos o más lexemas o morfemas independientes.' },
+            { letter: 'D', type: 'starts', word: 'derivacion', definition: 'Proceso de formación de palabras mediante la adición de morfemas derivativos (prefijos o sufijos) a un lexema.' },
+            { letter: 'E', type: 'starts', word: 'estructura', definition: 'Relación y orden que mantienen entre sí las diferentes ideas de un texto (como la introducción, el nudo o el desenlace).' },
+            { letter: 'F', type: 'starts', word: 'fonemas', definition: 'Unidades mínimas del significante que son capaces de distinguir significados y son estudiadas por la fonología.' },
+            { letter: 'G', type: 'starts', word: 'genero', definition: 'Factor del que depende la estructura particular de un texto, pudiendo ser periodístico, literario, expositivo, entre otros.' },
+            { letter: 'H', type: 'starts', word: 'habla', definition: 'Manifestación concreta de una lengua que presenta variedades producidas por distintas causas en el proceso de comunicación.' },
+            { letter: 'I', type: 'starts', word: 'infijos', definition: 'Segmentos átonos que se colocan entre el prefijo y el lexema, o entre lexemas en palabras compuestas.' },
+            { letter: 'J', type: 'starts', word: 'jergas', definition: 'Hablas propias de un grupo social específico que condicionan la forma de hablar de sus integrantes.' },
+            { letter: 'L', type: 'starts', word: 'lexema', definition: 'Elemento de la palabra que posee significado por sí mismo y aporta el contenido absoluto del signo lingüístico.' },
+            { letter: 'M', type: 'starts', word: 'monemas', definition: 'Unidades mínimas del significado que forman las palabras; se dividen en lexemas y morfemas.' },
+            { letter: 'N', type: 'starts', word: 'neologismos', definition: 'Préstamos léxicos recientes o palabras creadas en la actualidad a las que se les asigna un nuevo significado.' },
+            { letter: 'O', type: 'starts', word: 'oracion', definition: 'Estructura lingüística bimembre compuesta por un sujeto y un predicado, estudiada por la sintaxis.' },
+            { letter: 'P', type: 'starts', word: 'parasintesis', definition: 'Método de formación de palabras que combina la composición y la derivación, o el uso solidario de prefijos y sufijos.' },
+            { letter: 'R', type: 'starts', word: 'registros', definition: 'Variedades diafásicas que dependen de la situación comunicativa, pudiendo ser formales (cultos) o informales (coloquiales).' },
+            { letter: 'S', type: 'starts', word: 'siglas', definition: 'Palabras formadas por las letras iniciales de varias palabras, que pueden ser transparentes u opacas.' },
+            { letter: 'T', type: 'starts', word: 'tesis', definition: 'Opinión personal clara que se expresa en un texto argumentativo y que se defiende mediante razones.' },
+            { letter: 'U', type: 'starts', word: 'unidad', definition: 'Término que define al texto como el conjunto total de comunicación, estudiado por la pragmática y la lingüística.' },
+            { letter: 'V', type: 'starts', word: 'variedades', definition: 'Diferentes formas que adopta una lengua según el tiempo (diacrónicas), la zona (diatópicas), la situación (diafásicas) o el grupo social (diastráticas).' },
+            { letter: 'Z', type: 'starts', word: 'zona', definition: 'Factor geográfico que determina las variedades diatópicas o dialectos de una lengua.' }
+        ];
+
+        // Todas las letras del abecedario
+        const TODAS_LAS_LETRAS = ['A','B','C','D','E','F','G','H','I','J','K','L','M','N','Ñ','O','P','Q','R','S','T','U','V','W','X','Y','Z'];
+
+        // Estado del Juego
+        let items = [];
+        let currentIndex = 0;
+        let scoreCorrect = 0;
+        let scoreWrong = 0;
+        let gameActive = false;
+
+        // Elementos de la UI
+        const listContainer = document.getElementById('list-container');
+        const progressTextElement = document.getElementById('progress-text');
+        const scoreCorrectElement = document.getElementById('score-correct');
+        const scoreWrongElement = document.getElementById('score-wrong');
+        const inputAnswer = document.getElementById('answer-input');
+
+        const screenStart = document.getElementById('screen-start');
+        const screenGame = document.getElementById('screen-game');
+        const screenEnd = document.getElementById('screen-end');
+
+        const defText = document.getElementById('definition-text');
+        const currentLetterBadge = document.getElementById('current-letter-badge');
+        const letterTypeLabel = document.getElementById('letter-type-label');
+
+        const btnStart = document.getElementById('btn-start');
+        const btnSubmit = document.getElementById('btn-submit');
+        const btnPasapalabra = document.getElementById('btn-pasapalabra');
+        const btnRestart = document.getElementById('btn-restart');
+        const btnForfeit = document.getElementById('btn-forfeit');
+
+        const btnInstructions = document.getElementById('btn-instructions');
+        const modalInfo = document.getElementById('modal-info');
+        const btnCloseModal = document.getElementById('btn-close-modal');
+        const btnCloseModalOk = document.getElementById('btn-close-modal-ok');
+
+        // 1. Inicialización y Generación del Listado Vertical
+        function setupVerticalList() {
+            listContainer.innerHTML = ''; // Vaciar
+
+            TODAS_LAS_LETRAS.forEach((letter) => {
+                const row = document.createElement('div');
+                row.id = `row-${letter}`;
+                row.className = 'letra-row';
+
+                const hasQuestion = ROSCO_DATA.some(d => d.letter === letter);
+                
+                // Nodo de letra (Círculo)
+                const node = document.createElement('div');
+                node.id = `node-${letter}`;
+                node.innerText = letter;
+                
+                if (hasQuestion) {
+                    node.className = 'letra-nodo letra-unsolved';
+                } else {
+                    node.className = 'letra-nodo letra-neutral';
+                }
+
+                // Panel explicativo de texto a la derecha de la letra
+                const info = document.createElement('div');
+                info.className = 'letra-info';
+                
+                const title = document.createElement('span');
+                title.className = 'letra-label-title';
+                title.innerText = `Letra ${letter}`;
+
+                const status = document.createElement('span');
+                status.id = `status-text-${letter}`;
+                status.className = 'letra-label-status';
+                status.innerText = hasQuestion ? 'Pendiente de responder' : 'Letra no activa';
+
+                info.appendChild(title);
+                info.appendChild(status);
+
+                row.appendChild(node);
+                row.appendChild(info);
+                listContainer.appendChild(row);
+            });
+        }
+
+        // 2. Normalizador de Cadenas (Trata tildes, mayúsculas y espacios de forma segura)
+        function cleanString(str) {
+            return str.toLowerCase()
+                .trim()
+                .normalize("NFD")
+                .replace(/[\u0300-\u036f]/g, "") // Remueve tildes
+                .replace(/[^a-z0-9]/g, ""); // Conserva solo letras/números planos
+        }
+
+        // 3. Mecánica General de Flujo
+        function initGame() {
+            items = ROSCO_DATA.map(item => ({
+                ...item,
+                status: 'unsolved'
+            }));
+
+            scoreCorrect = 0;
+            scoreWrong = 0;
+            currentIndex = 0;
+            gameActive = true;
+
+            scoreCorrectElement.innerText = scoreCorrect;
+            scoreWrongElement.innerText = scoreWrong;
+            progressTextElement.innerText = `0 / 21`;
+
+            screenStart.classList.add('hidden');
+            screenEnd.classList.add('hidden');
+            screenGame.classList.remove('hidden');
+
+            setupVerticalList();
+            showCurrentQuestion();
+        }
+
+        function showCurrentQuestion() {
+            let found = false;
+            let checkedCount = 0;
+
+            // Busca el siguiente unsolved
+            while (checkedCount < items.length) {
+                const item = items[currentIndex];
+                if (item.status === 'unsolved') {
+                    found = true;
+                    break;
+                }
+                currentIndex = (currentIndex + 1) % items.length;
+                checkedCount++;
+            }
+
+            if (!found) {
+                endGame();
+                return;
+            }
+
+            const current = items[currentIndex];
+
+            // Renderizar datos en UI
+            currentLetterBadge.innerText = current.letter;
+            letterTypeLabel.innerText = current.type === 'starts' ? 'Empieza por la letra' : 'Contiene la letra';
+            defText.innerText = current.definition;
+
+            // Foco y vaciar campo
+            inputAnswer.value = '';
+            inputAnswer.focus();
+
+            updateListStyles();
+        }
+
+        function updateListStyles() {
+            // Actualizar el progreso numérico
+            const contestadas = items.filter(it => it.status !== 'unsolved').length;
+            progressTextElement.innerText = `${contestadas} / 21`;
+
+            // Actualizar colores y etiquetas de las filas en la lista vertical
+            TODAS_LAS_LETRAS.forEach(l => {
+                const elNode = document.getElementById(`node-${l}`);
+                const elRow = document.getElementById(`row-${l}`);
+                const elStatusText = document.getElementById(`status-text-${l}`);
+                const matchItem = items.find(it => it.letter === l);
+
+                if (elNode && matchItem) {
+                    elNode.className = elNode.className.replace(/letra-\w+/g, '');
+                    elRow.className = 'letra-row';
+                    
+                    if (matchItem.status === 'correct') {
+                        elNode.classList.add('letra-correct');
+                        elRow.classList.add('row-correct');
+                        if (elStatusText) elStatusText.innerText = `✔ Correcta: ${matchItem.word}`;
+                    } else if (matchItem.status === 'wrong') {
+                        elNode.classList.add('letra-wrong');
+                        elRow.classList.add('row-wrong');
+                        if (elStatusText) elStatusText.innerText = `✖ Fallada (${matchItem.word})`;
+                    } else {
+                        elNode.classList.add('letra-unsolved');
+                        if (elStatusText) elStatusText.innerText = 'Pendiente de responder';
+                    }
+                }
+            });
+
+            // Destacar la letra activa y activar el parpadeo dinámico
+            const activeLetter = items[currentIndex].letter;
+            const activeNode = document.getElementById(`node-${activeLetter}`);
+            const activeRow = document.getElementById(`row-${activeLetter}`);
+            const activeStatusText = document.getElementById(`status-text-${activeLetter}`);
+
+            if (activeNode && activeRow) {
+                activeNode.className = activeNode.className.replace(/letra-\w+/g, '') + ' letra-active';
+                activeRow.className += ' active-row row-active';
+                if (activeStatusText) activeStatusText.innerText = 'Pregunta activa — pensando...';
+
+                // Autoscroll suave para centrar la letra activa en el listado
+                activeRow.scrollIntoView({
+                    behavior: 'smooth',
+                    block: 'nearest'
+                });
+            }
+        }
+
+        function checkAnswer() {
+            const current = items[currentIndex];
+            const rawUserAnswer = inputAnswer.value;
+            
+            if (!rawUserAnswer.trim()) return;
+
+            const userAnswer = cleanString(rawUserAnswer);
+            const correctAnswer = cleanString(current.word);
+
+            if (userAnswer === correctAnswer) {
+                current.status = 'correct';
+                scoreCorrect++;
+                scoreCorrectElement.innerText = scoreCorrect;
+            } else {
+                current.status = 'wrong';
+                current.userWrongAnswer = rawUserAnswer; // Guardar respuesta fallida para el resumen
+                scoreWrong++;
+                scoreWrongElement.innerText = scoreWrong;
+            }
+
+            currentIndex = (currentIndex + 1) % items.length;
+            
+            // Pausa sutil antes de saltar para asimilar el cambio visual
+            setTimeout(() => {
+                if (gameActive) {
+                    showCurrentQuestion();
+                }
+            }, 250);
+        }
+
+        function handlePasapalabra() {
+            const activeLetter = items[currentIndex].letter;
+            const activeNode = document.getElementById(`node-${activeLetter}`);
+            if (activeNode) {
+                activeNode.className = activeNode.className.replace(/letra-\w+/g, '') + ' letra-unsolved';
+            }
+            
+            currentIndex = (currentIndex + 1) % items.length;
+            showCurrentQuestion();
+        }
+
+        // Finaliza la partida mostrando resultados obtenidos
+        function endGame() {
+            gameActive = false;
+            screenGame.classList.add('hidden');
+            screenEnd.classList.remove('hidden');
+
+            document.getElementById('end-correct').innerText = scoreCorrect;
+            document.getElementById('end-wrong').innerText = scoreWrong;
+
+            const totalPreguntas = items.length;
+            const contestadas = items.filter(it => it.status !== 'unsolved').length;
+
+            if (scoreCorrect === totalPreguntas) {
+                document.getElementById('end-title').innerText = "🏆 ¡RÉCORD ABSOLUTO! 🏆";
+                document.getElementById('end-subtitle').innerText = "¡Enhorabuena! Has respondido correctamente a todo el listado de lengua.";
+            } else if (contestadas < totalPreguntas) {
+                document.getElementById('end-title').innerText = "Partida Finalizada";
+                document.getElementById('end-subtitle').innerText = "Has decidido terminar la partida antes de tiempo.";
+            } else {
+                document.getElementById('end-title').innerText = "¡Juego Completado!";
+                document.getElementById('end-subtitle').innerText = "Has analizado todos los términos esenciales.";
+            }
+
+            // Crear resumen de retroalimentación de cada concepto
+            const feedbackList = document.getElementById('end-feedback-list');
+            feedbackList.innerHTML = `<h4 style="font-size: 11px; font-weight: 800; text-transform: uppercase; color: var(--text-secondary); border-bottom: 1px solid rgba(0,0,0,0.06); padding-bottom: 6px; margin-bottom: 8px;">Revisión de Conceptos Clave</h4>`;
+            
+            items.forEach(item => {
+                let statusClass = 'text-slate-400';
+                let statusText = 'No respondida';
+                
+                if (item.status === 'correct') {
+                    statusClass = 'feedback-status-green';
+                    statusText = '✔ Correcto';
+                } else if (item.status === 'wrong') {
+                    statusClass = 'feedback-status-red';
+                    statusText = '✖ Incorrecto';
+                }
+                
+                const card = document.createElement('div');
+                card.className = "feedback-item";
+                
+                card.innerHTML = `
+                    <div class="feedback-text-wrap">
+                        <div>
+                            <span class="feedback-word">${item.letter} - ${item.word}</span> 
+                            <span class="${statusClass}">(${statusText})</span>
+                        </div>
+                        <p class="feedback-def">${item.definition}</p>
+                        ${item.status === 'wrong' && item.userWrongAnswer ? `<p class="feedback-def" style="color: var(--wrong); font-style: italic;">Tu respuesta: "${item.userWrongAnswer}"</p>` : ''}
+                    </div>
+                `;
+                feedbackList.appendChild(card);
+            });
+        }
+
+        // 4. Listeners e Interacciones de Botones
+        btnStart.addEventListener('click', initGame);
+        btnSubmit.addEventListener('click', checkAnswer);
+        btnPasapalabra.addEventListener('click', handlePasapalabra);
+        btnForfeit.addEventListener('click', endGame);
+        
+        btnRestart.addEventListener('click', () => {
+            screenEnd.classList.add('hidden');
+            screenStart.classList.remove('hidden');
+            setupVerticalList();
+        });
+
+        // Eventos del teclado para agilizar la jugabilidad
+        inputAnswer.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') {
+                e.preventDefault();
+                checkAnswer();
+            }
+        });
+
+        window.addEventListener('keydown', (e) => {
+            // Tecla Espacio para activar Pasapalabra (siempre que el input esté enfocado)
+            if (e.key === ' ' && document.activeElement === inputAnswer && gameActive) {
+                e.preventDefault();
+                handlePasapalabra();
+            }
+        });
+
+        // Modal de Instrucciones
+        btnInstructions.addEventListener('click', () => {
+            modalInfo.classList.remove('hidden');
+        });
+
+        const hideModal = () => modalInfo.classList.add('hidden');
+        btnCloseModal.addEventListener('click', hideModal);
+        btnCloseModalOk.addEventListener('click', hideModal);
+
+        // Inicializar listado decorativo al arrancar
+        window.onload = () => {
+            setupVerticalList();
+        };
+    </script>
+</body>
+</html>
